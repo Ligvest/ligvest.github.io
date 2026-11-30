@@ -101,12 +101,14 @@
         <dl class="facts">
           <dt>Link</dt><dd><a href="https://store.steampowered.com/app/597820/BIOMUTANT/" target="_blank" rel="noopener">Steam page</a></dd>
           <dt>Job Title</dt><dd>Unreal Engine C++ Game Developer</dd>
-          <dt>Key Contributions</dt>
+          <dt>Highlights</dt>
           <dd>
             <ul>
-              <li>Ported the game to new console platforms</li>
-              <li>Fixed migration regressions and legacy gameplay/UI bugs</li>
-              <li>Improved performance through profiling and optimization</li>
+              <li>Ported the game to PlayStation 5, Xbox Series X|S, and Nintendo Switch</li>
+              <li>Adapted Xbox authentication and Nintendo Switch save systems using platform-specific C++ APIs</li>
+              <li>Resolved gameplay, animation, and UI regressions following the UE 4.24 to 4.27 migration</li>
+              <li>Fixed legacy gameplay logic, including boss encounters and scripted events</li>
+              <li>Identified and optimized gameplay performance bottlenecks through frame-time analysis and function-level profiling</li>
             </ul>
           </dd>
           <dt>Studio</dt><dd>Fractured Byte</dd>
@@ -115,7 +117,7 @@
         </dl>
       </div>
       <a class="project__media" href="https://store.steampowered.com/app/597820/BIOMUTANT/" target="_blank" rel="noopener">
-        <img src="images/biomutant.jpg" alt="Biomutant key art" loading="lazy">
+        <video src="videos/biomutant.mp4" poster="images/biomutant-poster.jpg" muted loop playsinline preload="none" aria-label="Biomutant gameplay showcase"></video>
       </a>
     </article>
 
@@ -125,12 +127,13 @@
         <dl class="facts">
           <dt>Link</dt><dd><a href="https://play.google.com/store/apps/details?id=com.playrix.mysterymatters&amp;hl=en" target="_blank" rel="noopener">Google Play page</a></dd>
           <dt>Job Title</dt><dd>C++ Core Gameplay Developer</dd>
-          <dt>Key Contributions</dt>
+          <dt>Highlights</dt>
           <dd>
             <ul>
-              <li>Developed and refined gameplay mechanics and tools</li>
-              <li>Fixed legacy and newly introduced bugs</li>
-              <li>Profiled and optimized gameplay code</li>
+              <li>Implemented and shipped 14 core gameplay mechanics</li>
+              <li>Debugged deterministic replay and gameplay systems</li>
+              <li>Profiled and optimized gameplay performance and memory usage</li>
+              <li>Enhanced internal tools for level designers</li>
             </ul>
           </dd>
           <dt>Studio</dt><dd>Voki Games (Playrix)</dd>
@@ -139,7 +142,7 @@
         </dl>
       </div>
       <a class="project__media" href="https://play.google.com/store/apps/details?id=com.playrix.mysterymatters&amp;hl=en" target="_blank" rel="noopener">
-        <img src="images/mystery-matters.jpg" alt="Mystery Matters key art" loading="lazy">
+        <video src="videos/mystery-matters.mp4" poster="images/mystery-matters-poster.jpg" muted loop playsinline preload="none" aria-label="Mystery Matters gameplay showcase"></video>
       </a>
     </article>
   </section>
@@ -154,14 +157,22 @@
         <dl class="facts">
           <dt>Link</dt><dd><a href="https://github.com/Ligvest/GASLearning_Aura" target="_blank" rel="noopener">GitHub</a></dd>
           <dt>Job Title</dt><dd>Solo developer</dd>
-          <dt>Key Technologies</dt><dd>GAS, Replication, MVC, Animations, Behavior Tree, Blueprints</dd>
+          <dt>Highlights</dt>
+          <dd>
+            <ul>
+              <li>Network replication for multiplayer gameplay</li>
+              <li>Attribute, combat and ability systems using GAS</li>
+              <li>Enemy AI using Behavior Trees and EQS</li>
+              <li>MVC-based UI architecture</li>
+            </ul>
+          </dd>
           <dt>Platforms</dt><dd>PC</dd>
           <dt>Engine &amp; Tools</dt><dd>UE5, C++</dd>
           <dt>Art Assets</dt><dd>Free third-party models, animations and VFX</dd>
         </dl>
       </div>
       <a class="project__media" href="https://github.com/Ligvest/GASLearning_Aura" target="_blank" rel="noopener">
-        <img src="images/aura.jpg" alt="Aura gameplay screenshot" loading="lazy">
+        <video src="videos/aura.mp4" poster="images/aura-poster.jpg" muted loop playsinline preload="none" aria-label="Aura gameplay showcase"></video>
       </a>
     </article>
   </section>
@@ -173,5 +184,28 @@
   </footer>
 
 </div>
+
+<script>
+  // Showcase videos: play only while visible on screen, pause when scrolled away.
+  // Visitors who turned on "reduce motion" in their OS see the still poster instead.
+  (function () {
+    var videos = document.querySelectorAll('.project__media video');
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var video = entry.target;
+        if (entry.isIntersecting) {
+          video.play().catch(function () {});
+        } else {
+          video.pause();
+        }
+      });
+    }, { threshold: 0.4 });
+
+    videos.forEach(function (video) { observer.observe(video); });
+  })();
+</script>
 </body>
 </html>

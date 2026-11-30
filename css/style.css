@@ -195,8 +195,8 @@ img { display: block; max-width: 100%; }
 .facts {
   margin: 0;
   display: grid;
-  grid-template-columns: 140px minmax(0, 1fr);
-  column-gap: 20px;
+  grid-template-columns: 120px minmax(0, 1fr);
+  column-gap: 16px;
   row-gap: 12px;
   font-size: 15px;
   line-height: 1.55;
@@ -217,4 +217,12 @@ img { display: block; max-width: 100%; }
   .section-title { font-size: 26px; }
   .facts { grid-template-columns: 1fr; row-gap: 4px; }
   .facts dd { margin-bottom: 10px; }
+}
+
+/* Wide screens: the video grows into the empty side margin, so the text column keeps its width */
+@media (min-width: 1200px) {
+  .project__media { flex: 0 0 528px; margin-right: -88px; }
+}
+@media (min-width: 1400px) {
+  .project__media { margin-right: -168px; }
 }
