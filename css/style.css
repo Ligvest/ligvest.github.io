@@ -146,10 +146,22 @@ img { display: block; max-width: 100%; }
   border-radius: 12px;
   background: var(--media-bg);
 }
-.contacts { display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
-.contacts a { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
-.contacts a:hover { color: var(--link); }
-.contacts svg { stroke: var(--muted); flex: none; }
+.contacts { display: flex; flex-direction: column; gap: 10px; font-size: 16px; }
+.contacts a { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+.contacts a:hover { color: var(--accent); }
+.contacts__icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  transition: background-color .15s ease;
+}
+.contacts a:hover .contacts__icon { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.contacts__icon svg { width: 18px; height: 18px; stroke: var(--accent); }
 .about__text { flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 18px; }
 .about__text p { margin: 0; font-size: 18px; line-height: 1.7; }
 .about__text { max-width: 720px; }
@@ -206,8 +218,11 @@ img { display: block; max-width: 100%; }
 .facts ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; }
 
 /* ---------- Footer ---------- */
-.footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 14px; color: var(--muted); }
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; color: var(--muted); }
 .footer a { color: var(--muted); }
+.footer__links { display: flex; flex-wrap: wrap; gap: 20px; }
+.footer__links a { color: var(--text); font-weight: 500; text-decoration: none; }
+.footer__links a:hover { color: var(--accent); text-decoration: underline; }
 
 /* ---------- Small screens ---------- */
 @media (max-width: 560px) {
